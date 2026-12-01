@@ -1,0 +1,11 @@
+{
+  "description": "A welcoming landing page for Aricee that introduces its brand, highlights its offerings, and helps visitors discover more.",
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  },
+  "title": "Aricee \u2013 The Indian Kitchen"
+}

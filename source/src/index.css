@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Cocon';
+  src: url('/fonts/Cocon-Regular.otf') format('opentype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Afacad:Bold';
+  src: url('https://static.figma.com/font/Afacad_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Afacad:Medium';
+  src: url('https://static.figma.com/font/Afacad_wght__1') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans:Bold';
+  src: url('https://static.figma.com/font/OpenSans_wdth_wght__2') format('woff2');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans:Regular';
+  src: url('https://static.figma.com/font/OpenSans_wdth_wght__2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans:SemiBold';
+  src: url('https://static.figma.com/font/OpenSans_wdth_wght__2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+@theme {
+  --font-sans: 'Open Sans:Regular', sans-serif;
+  --font-heading: 'Cocon', sans-serif;
+  --font-script: 'Lobster', cursive;
+  --font-afacad-bold: 'Afacad:Bold', sans-serif;
+  --font-afacad-medium: 'Afacad:Medium', sans-serif;
+  --font-open-bold: 'Open Sans:Bold', sans-serif;
+  --font-open-regular: 'Open Sans:Regular', sans-serif;
+  --font-open-semibold: 'Open Sans:SemiBold', sans-serif;
+  --breakpoint-md: 50rem;
+}
