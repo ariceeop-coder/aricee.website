@@ -18,12 +18,36 @@ const assets = {
 };
 const focus = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#642714] focus-visible:ring-offset-4 focus-visible:ring-offset-[#fdc401]';
 const platforms = [
-  { name: 'TAKEAWAY', label: 'ORDER with ARICEE', image: assets.takeaway, arrow: assets.takeawayArrow, color: 'border border-[#642714] text-[#642714]', badge: '', href: '#locations', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
-  { name: 'Swiggy', label: 'ORDER ON', image: assets.swiggy, arrow: assets.arrow, color: 'bg-[#c64c01] text-white', badge: 'bg-[#ab3e0a]', href: 'https://www.swiggy.com/', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
-  { name: 'Zomato', label: 'ORDER ON', image: assets.zomato, arrow: assets.redArrow, color: 'bg-[#cc202e] text-white', badge: 'bg-[#a41d28]', href: 'https://www.zomato.com/', offset: '-left-[10px] -top-[10px] h-[84px] w-[84px]', mask: assets.zomatoMask },
-  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', href: 'https://www.ownly.in/', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
+  { name: 'TAKEAWAY', label: 'ORDER with ARICEE', image: assets.takeaway, arrow: assets.takeawayArrow, color: 'border border-[#642714] text-[#642714]', badge: '', href: '/takeaway', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
+  { name: 'Swiggy', label: 'ORDER ON', image: assets.swiggy, arrow: assets.arrow, color: 'bg-[#c64c01] text-white', badge: 'bg-[#ab3e0a]', rating: '4.6', offer: '50% OFF upto 100', href: 'https://www.swiggy.com/direct/brand/756174?source=swiggy-direct&subSource=google', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
+  { name: 'Zomato', label: 'ORDER ON', image: assets.zomato, arrow: assets.redArrow, color: 'bg-[#cc202e] text-white', badge: 'bg-[#a41d28]', rating: '4.7', offer: '150 OFF above 499', href: 'https://link.zomato.com/xqzv/rshare?id=1203152813056328d', offset: '-left-[10px] -top-[10px] h-[84px] w-[84px]', mask: assets.zomatoMask },
+  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', rating: '4.5', offer: 'Free delivery on first order', href: 'https://ownly.food/app/brand/BR416963', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
 ];
 const widthAxis = { fontVariationSettings: '"wdth" 100' };
+const socialLinks = [
+  { name: 'Instagram', href: 'https://www.instagram.com/aricee_theindiankitchen/' },
+  { name: 'YouTube', href: 'https://youtube.com/@aricee_theindiankitchen?si=Fzbwd__gcXrbP527' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/showcase/aricee/about/' },
+  { name: 'Facebook', href: 'https://www.facebook.com/people/Aricee/61597086302946/' },
+];
+
+function SocialIcon({ name }: { name: string }) {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0" aria-hidden="true">
+    {name === 'Instagram' && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" /></>}
+    {name === 'YouTube' && <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" /></>}
+    {name === 'LinkedIn' && <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4" /><circle cx="7.5" cy="7" r=".8" fill="currentColor" stroke="none" /></>}
+    {name === 'Facebook' && <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A23 23 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8" />}
+  </svg>;
+}
+
+function FooterOrderIcon({ platform }: { platform: typeof platforms[number] }) {
+  return <span className="relative h-5 w-5 shrink-0" aria-hidden="true">
+    <span className="absolute left-0 top-0 h-16 w-[63px] origin-top-left scale-[.3125]"
+      style={{ maskImage: `url("${platform.mask}")`, maskSize: '63px 64px', maskRepeat: 'no-repeat' }}>
+      <DesignImage src={platform.image} alt="" className={`absolute max-w-none object-cover ${platform.offset}`} />
+    </span>
+  </span>;
+}
 
 function DesignImage({ src, alt, className = '', priority = false }: {
   src: string; alt: string; className?: string; priority?: boolean;
@@ -57,12 +81,12 @@ function OrderCard({ platform }: { platform: typeof platforms[number] }) {
       <span className="font-open-semibold flex min-h-[23px] items-center text-xs font-semibold">{platform.label}</span>
       <span className="font-open-bold flex min-h-[26px] items-center text-lg font-bold leading-7 md:min-h-[30px] md:text-2xl md:leading-[33px]">{platform.name}</span>
       {takeaway
-        ? <><span className="font-open-semibold py-1 text-sm font-semibold md:hidden">2 pickup locations</span><span className="font-open-semibold hidden py-1 text-sm font-semibold leading-[19px] md:block">• Electronic City Phase 1<br />• Harlur</span></>
+        ? <><span className="font-open-semibold py-1 text-sm font-semibold md:hidden">2 pickup locations</span><span className="font-open-semibold hidden py-1 text-sm font-semibold leading-[19px] md:block">• Electronic City Ph. 1<br />• Harlur</span></>
         : <>
-          <span className="font-open-regular hidden py-0.5 text-sm font-normal leading-5 md:block">Free delivery on first order</span>
+          <span className="font-open-regular hidden py-0.5 text-sm font-normal leading-5 md:block">{platform.offer}</span>
           <span className={`${platform.badge} mt-0.5 inline-flex w-fit items-center gap-0.5 rounded-[5px] px-[7px]`}>
             <DesignImage src={assets.star} alt="" className="h-[14.4721px] w-[15.2169px] shrink-0" />
-            <span className="font-open-semibold flex h-[23px] items-center text-xs font-semibold">4.8 Rating</span>
+            <span className="font-open-semibold flex h-[23px] items-center text-xs font-semibold">{platform.rating} Rating</span>
           </span>
         </>}
     </span>
@@ -75,7 +99,7 @@ function OrderCard({ platform }: { platform: typeof platforms[number] }) {
 function Footer() {
   return <footer className="border-t border-[#642714]/30 px-6 pb-7 pt-12 text-[#642714] sm:px-10 lg:px-[6%]">
     <div className="mx-auto max-w-[1332px]">
-      <div className="grid gap-10 pb-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="grid gap-10 pb-10 md:grid-cols-2 xl:grid-cols-[1.3fr_1.2fr_.8fr_.8fr]">
         <div>
           <a href="#" aria-label="Aricee home" className={`${focus} inline-flex min-h-11 items-center`}>
             <DesignImage src={assets.logo} alt="Aricee" className="h-auto w-40" />
@@ -86,23 +110,34 @@ function Footer() {
           <h2 className="font-open-bold mb-4 text-sm font-bold">PICK UP YOUR NEXT GOOD MEAL</h2>
           <div className="flex flex-col items-start gap-1">
             {['Electronic City Phase 1', 'Harlur'].map(location =>
-              <span key={location} className="flex flex-wrap items-center gap-x-4"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Aricee ${location} Bengaluru`)}`} target="_blank" rel="noopener noreferrer" className={`${focus} flex min-h-11 items-center gap-4 text-sm underline-offset-4 hover:underline`}>
-                {location} <span aria-hidden="true">↗</span>
-              </a>
-              <a href={location === 'Harlur' ? 'https://takeaway.aricee.in/harlur/' : 'https://takeaway.aricee.in/ecity/'} className={`${focus} flex min-h-11 items-center rounded-full border border-[#642714] px-3 text-xs font-bold hover:bg-[#642714] hover:text-[#fdc401]`}>Order takeaway →</a></span>)}
+              <a key={location} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Aricee ${location} Bengaluru`)}`} target="_blank" rel="noopener noreferrer" className={`${focus} flex min-h-11 items-center gap-4 text-sm underline-offset-4 hover:underline`}>
+                {location}
+              </a>)}
           </div>
-          <p className="mt-2 text-xs">Tap a location for Google Maps, or order takeaway for pickup.</p>
         </div>
         <div>
           <h2 className="font-open-bold mb-4 text-sm font-bold">ORDER ONLINE</h2>
           <div className="flex flex-col items-start gap-1">
-            {platforms.slice(1).map(platform => <a key={platform.name} href={platform.href} target="_blank" rel="noopener noreferrer" className={`${focus} flex min-h-11 items-center gap-4 text-sm hover:underline`}>{platform.name} <span aria-hidden="true">↗</span></a>)}
+            {platforms.slice(1).map(platform => <a key={platform.name} href={platform.href} target="_blank" rel="noopener noreferrer" className={`${focus} flex min-h-11 items-center gap-3 text-sm underline-offset-4 hover:underline`}><FooterOrderIcon platform={platform} />{platform.name}</a>)}
           </div>
         </div>
+        <nav aria-label="Social media">
+          <h2 className="font-open-bold mb-4 text-sm font-bold">SOCIAL MEDIA</h2>
+          <div className="flex flex-col items-start gap-1">
+            {socialLinks.map(social => <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Aricee on ${social.name}, opens in a new tab`}
+              className={`${focus} flex min-h-11 items-center gap-3 text-sm underline-offset-4 hover:underline`}
+            ><SocialIcon name={social.name} />{social.name}</a>)}
+          </div>
+        </nav>
       </div>
       <div className="flex flex-wrap justify-between gap-4 border-t border-[#642714]/25 pt-6 text-xs">
         <p>© {new Date().getFullYear()} Aricee. All rights reserved.</p>
-        <p>Platform links open their homepages. Offers and ratings shown as supplied in the design.</p>
+        <p>Offer might be updated on the platform.</p>
       </div>
     </div>
   </footer>;
