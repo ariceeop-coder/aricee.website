@@ -21,7 +21,7 @@ const platforms = [
   { name: 'TAKEAWAY', label: 'ORDER with ARICEE', image: assets.takeaway, arrow: assets.takeawayArrow, color: 'border border-[#642714] text-[#642714]', badge: '', href: '/takeaway', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
   { name: 'Swiggy', label: 'ORDER ON', image: assets.swiggy, arrow: assets.arrow, color: 'bg-[#c64c01] text-white', badge: 'bg-[#ab3e0a]', rating: '4.6', offer: '50% OFF upto 100', href: 'https://www.swiggy.com/direct/brand/756174?source=swiggy-direct&subSource=google', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
   { name: 'Zomato', label: 'ORDER ON', image: assets.zomato, arrow: assets.redArrow, color: 'bg-[#cc202e] text-white', badge: 'bg-[#a41d28]', rating: '4.7', offer: '150 OFF above 499', href: 'https://link.zomato.com/xqzv/rshare?id=1203152813056328d', offset: '-left-[10px] -top-[10px] h-[84px] w-[84px]', mask: assets.zomatoMask },
-  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', rating: '4.5', offer: 'Our best prices right now', href: 'https://ownly.food/app/brand/BR416963', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
+  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', rating: '4.5', offer: 'Our best Prices', href: 'https://ownly.food/app/brand/BR416963', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
 ];
 const widthAxis = { fontVariationSettings: '"wdth" 100' };
 const socialLinks = [
@@ -32,11 +32,11 @@ const socialLinks = [
 ];
 
 function SocialIcon({ name }: { name: string }) {
-  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0" aria-hidden="true">
-    {name === 'Instagram' && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none" /></>}
-    {name === 'YouTube' && <><rect x="2" y="5" width="20" height="14" rx="4" /><path d="m10 9 5 3-5 3Z" /></>}
-    {name === 'LinkedIn' && <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7.5 10v7M11.5 17v-7m0 3a3 3 0 0 1 6 0v4" /><circle cx="7.5" cy="7" r=".8" fill="currentColor" stroke="none" /></>}
-    {name === 'Facebook' && <path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.5A23 23 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8" />}
+  return <svg viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" className="h-6 w-6 shrink-0" aria-hidden="true">
+    {name === 'Instagram' && <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm5 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm5.5-3.75a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z" />}
+    {name === 'YouTube' && <path d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm5 4v8l6-4-6-4Z" />}
+    {name === 'LinkedIn' && <path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2 8v8h2.5v-8H6Zm1.25-4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8ZM11 10v8h2.5v-4.4c0-2 2.5-2 2.5 0V18h2.5v-5.2c0-3.1-3.4-3.8-5-1.8v-1H11Z" />}
+    {name === 'Facebook' && <path d="M12 1a11 11 0 1 0 0 22h-1.7v-8H7.7v-3h2.6V9.7c0-2.7 1.6-4.2 4-4.2 1.2 0 2.4.2 2.4.2v2.6h-1.4c-1.3 0-1.7.8-1.7 1.6V12h3l-.5 3h-2.5v7.9A11 11 0 0 0 12 1Z" />}
   </svg>;
 }
 
@@ -105,6 +105,16 @@ function Footer() {
             <DesignImage src={assets.logo} alt="Aricee" className="h-auto w-40" />
           </a>
           <p className="font-afacad-medium mt-5 max-w-xs text-2xl font-medium leading-7">Traditionally Nutritious,<br />Deliciously Modern.</p>
+          <nav aria-label="Social media" className="mt-3 flex gap-1">
+            {socialLinks.map(social => <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Aricee on ${social.name}, opens in a new tab`}
+              className={`${focus} inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#642714]/10`}
+            ><SocialIcon name={social.name} /></a>)}
+          </nav>
         </div>
         <div id="locations" className="scroll-mt-8">
           <h2 className="font-open-bold mb-4 text-sm font-bold">PICK UP YOUR NEXT GOOD MEAL</h2>
@@ -121,17 +131,10 @@ function Footer() {
             {platforms.slice(1).map(platform => <a key={platform.name} href={platform.href} target="_blank" rel="noopener noreferrer" className={`${focus} flex min-h-11 items-center gap-3 text-sm underline-offset-4 hover:underline`}><FooterOrderIcon platform={platform} />{platform.name}</a>)}
           </div>
         </div>
-        <nav aria-label="Social media">
-          <h2 className="font-open-bold mb-4 text-sm font-bold">SOCIAL MEDIA</h2>
+        <nav aria-labelledby="footer-legal">
+          <h2 id="footer-legal" className="font-open-bold mb-4 text-sm font-bold">LEGAL</h2>
           <div className="flex flex-col items-start gap-1">
-            {socialLinks.map(social => <a
-              key={social.name}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Aricee on ${social.name}, opens in a new tab`}
-              className={`${focus} flex min-h-11 items-center gap-3 text-sm underline-offset-4 hover:underline`}
-            ><SocialIcon name={social.name} />{social.name}</a>)}
+            {['Terms and Conditions', 'Privacy Policy'].map(label => <a key={label} href="https://takeaway.aricee.in/policies.html#delivery" className={`${focus} flex min-h-11 items-center text-sm underline-offset-4 hover:underline`}>{label}</a>)}
           </div>
         </nav>
       </div>

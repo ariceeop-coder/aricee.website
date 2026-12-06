@@ -1,6 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
 @import 'tailwindcss';
 
+@layer base {
+  html,
+  body {
+    background-color: #fdc401;
+  }
+}
+
 @font-face {
   font-family: 'Cocon';
   src: url('/fonts/Cocon-Regular.otf') format('opentype');
