@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const assetPathPrefix = '/assets';
 const assets = {
-  hero: '/images/aricee-branded-feast.png',
+  hero: '/images/aricee-hero-spread.png',
   logo: `${assetPathPrefix}/871e2.png`,
   swiggy: `${assetPathPrefix}/82743.png`,
   zomato: `${assetPathPrefix}/71ade.png`,
@@ -21,7 +21,7 @@ const platforms = [
   { name: 'TAKEAWAY', label: 'ORDER with ARICEE', image: assets.takeaway, arrow: assets.takeawayArrow, color: 'border border-[#642714] text-[#642714]', badge: '', href: '/takeaway', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
   { name: 'Swiggy', label: 'ORDER ON', image: assets.swiggy, arrow: assets.arrow, color: 'bg-[#c64c01] text-white', badge: 'bg-[#ab3e0a]', rating: '4.6', offer: '50% OFF upto 100', href: 'https://www.swiggy.com/direct/brand/756174?source=swiggy-direct&subSource=google', offset: '-left-2 -top-[7px] h-[78px] w-[78px]', mask: assets.mask },
   { name: 'Zomato', label: 'ORDER ON', image: assets.zomato, arrow: assets.redArrow, color: 'bg-[#cc202e] text-white', badge: 'bg-[#a41d28]', rating: '4.7', offer: '150 OFF above 499', href: 'https://link.zomato.com/xqzv/rshare?id=1203152813056328d', offset: '-left-[10px] -top-[10px] h-[84px] w-[84px]', mask: assets.zomatoMask },
-  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', rating: '4.5', offer: 'Free delivery on first order', href: 'https://ownly.food/app/brand/BR416963', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
+  { name: 'Ownly', label: 'ORDER ON', image: assets.ownly, arrow: assets.arrow, color: 'bg-[#ed176f] text-white', badge: 'bg-[#9f255d]', rating: '4.5', offer: 'Our best prices right now', href: 'https://ownly.food/app/brand/BR416963', offset: '-left-px top-0 h-16 w-16', mask: assets.mask },
 ];
 const widthAxis = { fontVariationSettings: '"wdth" 100' };
 const socialLinks = [
@@ -146,8 +146,9 @@ function Footer() {
 export default function App() {
   return <div className="min-h-screen overflow-x-hidden bg-[#fdc401] font-sans text-[#642714] selection:bg-[#642714] selection:text-[#fdc401]">
     <main id="top" className="relative mx-auto min-h-[min(900px,100svh)] max-w-[1512px] px-6 pb-16 sm:px-10 lg:px-[6%] lg:pb-24">
-      <div className="pointer-events-none absolute right-0 top-0 hidden w-[49%] md:block">
-        <DesignImage src={assets.hero} alt="Aricee rice bowls, nourishing sides, and bottled drinks" className="h-auto w-full object-contain" priority />
+      <div className="relative">
+      <div className="pointer-events-none absolute -right-10 top-0 hidden w-[calc(49%+40px)] md:bottom-[-28px] md:block lg:bottom-[-24px] lg:right-0 lg:w-[56%]">
+        <DesignImage src={assets.hero} alt="Aricee rice bowls, nourishing sides, and bottled drinks" className="h-full w-full object-contain object-right-top" priority />
       </div>
       <header className="relative z-10 flex items-center py-3 md:py-9 lg:py-[60px]">
         <a href="#top" className={`${focus} flex min-h-11 items-center`} aria-label="Aricee home">
@@ -161,9 +162,10 @@ export default function App() {
           <span className="font-script text-white [text-shadow:0_2px_2px_#642714]">Deliciously</span> Modern
         </h1>
       </section>
+      </div>
       <section id="order" aria-labelledby="order-heading" className="relative z-10 mt-3 scroll-mt-8 lg:mt-2">
         <div className="mb-3 flex items-center gap-6 overflow-hidden md:mb-4">
-          <h2 id="order-heading" className="font-afacad-medium shrink-0 text-xl font-medium md:text-2xl">Your next good meal starts here</h2>
+          <h2 id="order-heading" className="font-afacad-medium shrink-0 text-xl font-medium md:text-2xl md:leading-8">Your next good meal starts here</h2>
           <DesignImage src={assets.rule} alt="" className="h-px w-[1010px] max-w-none shrink-0" />
         </div>
         <div className="grid grid-cols-2 gap-2.5 md:gap-[15px] xl:grid-cols-4">

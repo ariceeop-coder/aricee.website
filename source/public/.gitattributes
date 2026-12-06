@@ -2,3 +2,4 @@
 favicon.png -filter -diff -merge -text
 apple-touch-icon.png -filter -diff -merge -text
 favicon.ico -filter -diff -merge -text
+images/aricee-hero-spread.png -filter -diff -merge -text
